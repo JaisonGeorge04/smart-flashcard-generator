@@ -10,7 +10,7 @@ SmartCards is a web-based educational tool that automatically converts textbooks
 - **Styling**: Modern, premium custom Vanilla CSS featuring a dark glassmorphic design and interactive 3D card-flip animations.
 - **Backend**: FastAPI (Python 3.13) 
 - **Database**: SQLite (SQLAlchemy ORM)
-- **Natural Language Processing (NLP)**: `spaCy` (specifically the `en_core_web_sm` model) with syntactic dependency parsing and Named Entity Recognition (NER), with a pure-Python `NLTK` fallback mechanism.
+- **Natural Language Processing (NLP)**: `spaCy` (specifically the `en_core_web_sm` model) with syntactic dependency parsing and Named Entity Recognition (NER), with an NLTK-based fallback mechanism.
 - **Security & Authentication**: Secure user login and registration using custom PBKDF2 password hashing (built-in SHA-256) and JWT-based authentication tokens.
 
 ---
@@ -19,7 +19,7 @@ SmartCards is a web-based educational tool that automatically converts textbooks
 
 Rather than simply splitting sentences or utilizing pre-defined static patterns, SmartCards uses a robust, rule-based semantic NLP pipeline to analyze the syntactic structure of the input notes:
 
-1. **Sentence Tokenization & Filtering**: The note input is first segmented into distinct sentences using `spaCy` (or sentence boundaries in NLTK). We remove short or irrelevant text lines.
+1. **Sentence Tokenization & Filtering**: The note input is first segmented into distinct sentences using `spaCy` (or sentence boundaries in NLTK). We remove short or irrelevant lines of text.
 2. **Frequency-based Sentence Ranking**: We rank sentences using an information-density score based on word frequencies. Sentences rich in content words receive higher priority as flashcard candidates, reducing clutter.
 3. **Definition Verb Parsing (Dependency Trees)**:
    - We inspect each sentence's dependency structure to find copula linkages (eg., `[Term] is/are [Definition]`) or definition verbs (e.g., `refers to`, `means`, `represents`, `defines`).
