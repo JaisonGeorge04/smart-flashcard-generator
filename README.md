@@ -84,13 +84,13 @@ SmartCards implements a **5-Box Leitner Spaced Repetition System** to improve lo
 
 For demonstration and evaluation purposes, the review intervals are shortened:
 
-| Box | Review Interval |
-|---|---|
-| Box 1 | 5 seconds |
-| Box 2 | 30 seconds |
-| Box 3 | 2 minutes |
-| Box 4 | 10 minutes |
-| Box 5 | 1 hour |
+| Box   | Review Interval |
+|-------|-----------------|
+| Box 1 |  5 seconds      |
+| Box 2 |  30 seconds     |
+| Box 3 |  2 minutes      |
+| Box 4 |  10 minutes     |
+| Box 5 |  1 hour         |
 
 ### Review Logic
 
