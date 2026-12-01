@@ -79,14 +79,24 @@ Rather than simply splitting sentences or utilizing pre-defined static patterns,
 ---
 
 ## 🔄 Spaced Repetition (Leitner System)
-We have implemented a **5-Box Leitner Spaced Repetition System**. To make it easy to evaluate and demo without waiting for days, we have mapped the review intervals to shorter periods:
-- **Box 1**: 5 seconds
-- **Box 2**: 30 seconds
-- **Box 3**: 2 minutes
-- **Box 4**: 10 minutes
-- **Box 5**: 1 hour
 
-### Logic:
-- New cards begin in **Box 1** and are due immediately.
-- When marked as **Known**, the card moves up one Box (up to Box 5), pushing its next review time further out.
-- When marked as **Not Known**, the card resets to **Box 1**, scheduling it to reappear within 5 seconds to help reinforce learning.
+SmartCards implements a **5-Box Leitner Spaced Repetition System** to improve long-term knowledge retention.
+
+For demonstration and evaluation purposes, the review intervals are shortened:
+
+| Box | Review Interval |
+|---|---|
+| Box 1 | 5 seconds |
+| Box 2 | 30 seconds |
+| Box 3 | 2 minutes |
+| Box 4 | 10 minutes |
+| Box 5 | 1 hour |
+
+### Review Logic
+
+- **New Cards:** All newly generated flashcards start in Box 1 and are immediately eligible for review.
+- **Known:** When a user marks a card as Known, it moves to the next box, up to Box 5. Its next review is scheduled according to the interval of its new box.
+- **Not Known:** When a user marks a card as Not Known, it returns to Box 1 and is scheduled for review again after 5 seconds.
+- **Maximum Box:** Cards already in Box 5 remain there when marked Known and are scheduled for another review after 1 hour.
+
+This approach prioritizes difficult flashcards while gradually reducing the review frequency of cards the user remembers correctly.
