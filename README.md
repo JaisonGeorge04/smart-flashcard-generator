@@ -92,7 +92,7 @@ For demonstration and evaluation purposes, the review intervals are shortened:
 | Box 3  |  2 minutes      |
 | Box 4  |  10 minutes     |
 | Box 5  |  1 hour         |
-
+ 
 ### Review Logic
 
 - **New Cards:** All newly generated flashcards start in Box 1 and are immediately eligible for review. 
